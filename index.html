@@ -1,15 +1,22 @@
+<!DOCTYPE html>
 <html lang="en">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
   <head>
     <title>Terraria weapon search</title>
   </head>
   <body>
+
+
     <header>
       <div class="header">
         <h1>Terraria weapon search</h1>
       </div>
     </header>
+
+
     <div class="content">
       <div id="explanation" class="explanation1">
         <h1>Why do use this website?</h1>
@@ -17,25 +24,35 @@
         <p>blah blah blah</p>
         <p>blah blah blah</p>
         </div>
-        <button onclick="selectClass()" class="dropButton">Select Class</button>
-        <div id="classDropdown" class="dropdown-content">
-          <a href="#">Melee</a>
-          <a href="#">Ranger</a>
-          <a href="#">Mage</a>
-          <a href="#">Summoner</a>
-        </div>
 
-        <button onclick="selectGameFase()" class="dropButton">
-          Select game fase
-        </button>
-        <div id="gfDropdown" class="dropdown-content">
-          <a href="#">Pre boss</a>
-          <a href="#">Pre skeletron</a>
-          <a href="#">Pre wall of flesh</a>
-          <a href="#">idk</a>
-        </div>
-  </div>
-</body>
+
+        <details class="dropdown">
+          <summary role="button">
+            <a class="button">Select your class!</a>
+          </summary>
+          <ul>
+            <li><a href="#">Melee</a></li>
+            <li><a href="#">Mage</a></li>
+            <li><a href="#">Ranger</a></li>
+            <li><a href="#">summoner</a></li>
+        </ul>
+      </details>
+
+
+      <details class="dropdown">
+        <summary role="button">
+          <a class="button">Select game fase!</a>
+        </summary>
+        <ul>
+          <li><a href="#">I'm a dropdown.</a></li>
+          <li><a href="#">In Pure CSS</a></li>
+          <li><a href="#">As in...</a></li>
+          <li><a href="#">No JavaScript.</a></li>
+          <li><a href="#">At All.</a></li>
+      </ul>
+    </details>
+    </div>
+  </body>
 <script src="script.js"></script>
 <link rel="stylesheet" href="style.css" />
 </html>
