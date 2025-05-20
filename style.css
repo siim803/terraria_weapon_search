@@ -25,16 +25,18 @@
 
 
 :root {
-  --button-background:  rgb(196, 34, 34);
-  --button-color: rgb(0, 0, 0);
-  
-  --dropdown-highlight: rgb(5, 88, 23);
-  --dropdown-width: 160px;
-  --dropdown-background: rgb(148, 46, 46);
+  --dropdown-width: 120px; /* muudab laiust väiksemaks */
   --dropdown-color: rgb(0, 0, 0);
+  --dropdown-background: rgb(148, 46, 46);
+  --dropdown-highlight: rgb(5, 88, 23);
 }
 
-/* Boring button styles */
+.dropdown ul li a:link, .dropdown ul li a:visited {
+  padding: 5px 0.5rem; /* vähendab padding */
+  font-size: 14px; /* teeb font väiksemaks */
+}
+
+/* stiilika nupu algus */
 a.button {
   /* Frame */
   display: inline-block;
@@ -42,7 +44,7 @@ a.button {
   border-radius: 50px;
   box-sizing: border-box;
   
-  /* Style */
+  /* Stiil */
   border: none;
   background: var(--button-background);
   color: var(--button-color);
@@ -54,7 +56,7 @@ a.button:active {
   filter: brightness(75%);
 }
 
-/* Dropdown styles */
+/* Dropdown stiil */
 .dropdown {
   position: relative;
   padding: 0;
@@ -134,7 +136,7 @@ a.button:active {
 }
 
 
-/* Close the dropdown with outside clicks */
+/* dropdown läheb välise klikiga kinni */
 .dropdown > summary::before {
   display: none;
 }
