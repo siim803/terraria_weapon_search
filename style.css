@@ -2,6 +2,14 @@
   background-color: #2c5c0e;
 }
 
+.scrollabletextbox {
+  height:100px;
+  width:200px;
+  font-family: Verdana, Tahoma, Arial, Helvetica, sans-serif;
+  font-size: 82%;
+  overflow:scroll;
+}
+
 .header {
     font-size: 55px;
     text-align: center;

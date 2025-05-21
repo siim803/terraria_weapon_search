@@ -4,14 +4,18 @@ document.querySelectorAll('.dropdown ul li a').forEach(item => {
       const classType = event.target.textContent.trim();
       const response = await fetch('csvjson.json');
       const data = await response.json();
+      
+      
 
-      const filteredItems = data.filter(weapon => weapon.class === classType);
+      const filteredItems = data.filter(weapon => {
+        return weapon.CLASS === classType
+      });
       const resultDiv = document.createElement('div');
       resultDiv.classList.add('results');
       resultDiv.innerHTML = `<h2>${classType} Weapons</h2>`;
       filteredItems.forEach(weapon => {
         const weaponElement = document.createElement('p');
-        weaponElement.textContent = weapon.name;
+        weaponElement.textContent = weapon.NAME;
         resultDiv.appendChild(weaponElement);
       });
 
