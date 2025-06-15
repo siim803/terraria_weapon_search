@@ -26,7 +26,7 @@
         </div>
 
 
-        <details class="dropdown">
+        <details class="class-dropdown">
           <summary role="button">
             <a class="button">Select your class!</a>
           </summary>
@@ -38,31 +38,41 @@
         </ul>
       </details>
 
-      <details class="dropdown">
+      <details class="faze-dropdown">
         <summary role="button">
           <a class="button">Select game faze!</a>
         </summary>
         <ul>
-          <li><a href="#">Pre Boss</a></li>
-          <li><a href="#">Pre Eye of Cthulhu</a></li>
-          <li><a href="#">Post Brain/Worm</a></li>
-          <li><a href="#">Post Queen Bee</a></li>
-          <li><a href="#">Post Skeletron</a></li>
-          <li><a href="#">Post Wall of Flesh</a></li>
-          <li><a href="#">Post Destroyer</a></li>
-          <li><a href="#">Post Twins</a></li>
-          <li><a href="#">Post Skeletron Prime</a></li>
-          <li><a href="#">Post Queen Slime</a></li>
-          <li><a href="#">Post Plantera</a></li>
-          <li><a href="#">Post Golem</a></li>
-          <li><a href="#">Post Empress of Light</a></li>
-          <li><a href="#">Post Lunatic Cultist</a></li>
-          <li><a href="#">Post Moon Lord</a></li>
+          <li><a href="#">Pre-Boss</a></li>
+          <li><a href="#">Post-Eye</a></li>
+          <li><a href="#">Post-Brain/Worm</a></li>
+          <li><a href="#">Post-Deerclops</a></li>
+          <li><a href="#">Post-QueenBee</a></li>
+          <li><a href="#">Post-Skeletron</a></li>
+          <li><a href="#">Post-WoF</a></li>
+          <li><a href="#">Post-Destroyer</a></li>
+          <li><a href="#">Post-Twins</a></li>
+          <li><a href="#">Post-SkeletronPrime</a></li>
+          <li><a href="#">Post-QueenSlime</a></li>
+          <li><a href="#">Post-Plantera</a></li>
+          <li><a href="#">Post-Golem</a></li>
+          <li><a href="#">Post-EoL</a></li>
+          <li><a href="#">Post-Cultist</a></li>
+          <li><a href="#">Post-Moonlord</a></li>
       </ul>
     </details>
-    <textarea class="scrollabletextbox" name="note">
-      <?php echo $note; ?>
+    <textarea class="output" name="note">
+      <Please select your class and game faze to see the results.>
     </textarea>
+    </div>
+    <div class='saved'>
+      <h1>Saved results</h1>
+      <p>Here you can save your results, so you can come back to them later.</p>
+      <button onclick='saveItems()' class="save-button">Save</button>
+      <textarea class="saved-output" name="saved-note">
+        <Please save your results first.>
+      </textarea>
+
     </div>
   </body>
 <script src="script.js"></script>

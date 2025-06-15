@@ -19,6 +19,17 @@
     background-color: #5ecf174b;
 }
 
+.output {
+    size: 100px;
+    font-size: 20px;
+    background-color: rgba(202, 170, 27, 0.527);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+}
+
 .content {
     font-size: 30px;
     background-color: rgba(202, 170, 27, 0.527);
