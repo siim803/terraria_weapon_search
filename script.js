@@ -38,15 +38,45 @@ document.querySelectorAll('.faze-dropdown ul li a').forEach(item => {
   });
 });
 
-function saveItems() {
-  fetch("https://kool.krister.ee/chat/Terraria_weapon_search")
-  .then(response => response.json())
-  .then(json => {
-    let row = '<tr><th>Name</th><th>Class</th><th>Game Progression</th></tr>';
-    json.forEach(item => {
-      li += '<tr><td>${item.NAME} 
-    
-      '
-    })
-  })
+async function saveItems(query){
+  try {
+    const response = await fetch("https://kool.krister.ee/chat/Terraria_weapon_search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({search: query })
+    });
+
+    if (!response.ok) {
+        throw new Error("Request failed:" + response.status);
+      }
+
+    const data = await response.json();
+    return data;
+
+    }catch (err) {
+      console.error("Error:", err);
+      return null;
+  
+  }
+}
+
+async function getSavedItems() {
+  try {
+    const response = await fetch("https://kool.krister.ee/chat/Terraria_weapon_search", {
+      method: "GET"
+    });
+
+      if (!response.ok) {
+        throw new Error("Request faild:" + response.status);
+      }
+
+      const savedItems = await response.json();
+      return savedItems;
+
+    } catch (err){
+      console.error("Error", err);
+      return null;
+    } 
 }

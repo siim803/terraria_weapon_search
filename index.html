@@ -64,17 +64,27 @@
       </textarea>
     
 
-      <div class='saved'>
+      <div class='save-button'>
         <h1>Saved results</h1>
         <p>Here you can save your results, so you can come back to them later.</p>
-        <button onclick='saveItems()' class="save-button">Save</button>
+        <button onclick='saveItems()' class="save-button">Save weapons</button>
         <textarea class="saved-output" name="saved-note">
-          <Please save your results first.>
+          <Please delete this text before saving.>
         </textarea>
 
+          <div class='request-button'>
+              <button onclick='getSavedItems()' class="request-button">Get saved weapons</button>
+              <textarea class="request-button" name="request-note">
+              <Please make a request first.>
+            </textarea>
+          </div>
+
       </div>
+
     </div>
+
   </body>
+
 <script src="script.js"></script>
 <link rel="stylesheet" href="style.css" />
 </html>
