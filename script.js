@@ -17,8 +17,13 @@ async function updateOutput() {
       outputText += `${weapon.NAME}\n`;
     });
     document.querySelector('textarea.output').value = outputText;
+    
+    // Make weapon names clickable to save
+    const weapons = filteredItems.map(w => w.NAME);
+    window.currentWeapons = weapons;
   } else {
     document.querySelector('textarea.output').value = "";
+    window.currentWeapons = [];
   }
 }
 
@@ -38,14 +43,23 @@ document.querySelectorAll('.faze-dropdown ul li a').forEach(item => {
   });
 });
 
-async function saveItems(query){
+async function saveItems(weaponName) {
+  if (!weaponName || !selectedClass || !selectedFaze) {
+    alert("Please select a class, game progression, and provide a weapon name");
+    return null;
+  }
+  
   try {
     const response = await fetch("https://kool.krister.ee/chat/Terraria_weapon_search", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({search: query })
+        body: JSON.stringify({
+          search: weaponName,
+          class: selectedClass,
+          progression: selectedFaze
+        })
     });
 
     if (!response.ok) {
@@ -53,6 +67,7 @@ async function saveItems(query){
       }
 
     const data = await response.json();
+    alert("Weapon saved successfully!");
     return data;
 
     }catch (err) {
@@ -72,7 +87,21 @@ async function getSavedItems() {
         throw new Error("Request faild:" + response.status);
       }
 
-      const savedItems = await response.json();
+      const text = await response.text();
+      console.log("Response text:", text);
+      
+      if (!text) {
+        throw new Error("Empty response from server");
+      }
+      
+      const savedItems = JSON.parse(JSON.parse(text));
+      
+      let outputText = "Saved Items:\n";
+      savedItems.forEach(item => {
+        outputText += `${item.id} (${item.class} - ${item.progression})\n`;
+      });
+      document.querySelector('textarea.output').value = outputText;
+      
       return savedItems;
 
     } catch (err){

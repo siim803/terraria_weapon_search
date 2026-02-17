@@ -22,6 +22,7 @@
         <p>blah blah blah</p>
         <p>blah blah blah</p>
         <p>blah blah blah</p>
+        <a href="LogInPage.html" ><button>Go back</button></a>
         </div>
 
         <details class="class-dropdown">
@@ -67,16 +68,12 @@
       <div class='save-button'>
         <h1>Saved results</h1>
         <p>Here you can save your results, so you can come back to them later.</p>
-        <button onclick='saveItems()' class="save-button">Save weapons</button>
-        <textarea class="saved-output" name="saved-note">
-          <Please delete this text before saving.>
-        </textarea>
+        <input type="text" id="weaponToSave" placeholder="Enter weapon name to save" />
+        <button onclick='saveItems(document.getElementById("weaponToSave").value)' class="save-button">Save weapons</button>
 
           <div class='request-button'>
+              <input type="text" id="weaponToRequest" placeholder="Enter weapon name to request" />
               <button onclick='getSavedItems()' class="request-button">Get saved weapons</button>
-              <textarea class="request-button" name="request-note">
-              <Please make a request first.>
-            </textarea>
           </div>
 
       </div>
