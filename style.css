@@ -20,14 +20,24 @@
 }
 
 .output {
-    size: 100px;
-    font-size: 20px;
+    min-height: 180px;
+    max-height: 540px;
+    margin: 0;
+    padding: 18px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 24px;
     background-color: rgba(202, 170, 27, 0.527);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    flex-direction: column;
+}
+
+.weapon-results {
+    min-width: 330px;
+    max-width: 480px;
+}
+
+.weapon-results h2 {
+    font-size: 1.2em;
 }
 
 .content {

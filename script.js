@@ -3,9 +3,9 @@ let selectedClass = null;
 let selectedFaze = null;
 
 function setOutputText(text) {
-  const output = document.querySelector('textarea.output');
+  const output = document.getElementById('weaponOutput');
   if (output) {
-    output.value = text;
+    output.textContent = text;
   }
 }
 
@@ -15,7 +15,8 @@ async function updateOutput() {
     const data = await response.json();
 
     const filteredItems = data.filter(
-      weapon => weapon.CLASS === selectedClass && weapon["GAME PROGRESSION"] === selectedFaze
+      weapon => weapon.CLASS.trim().toLowerCase() === selectedClass.trim().toLowerCase()
+        && weapon["GAME PROGRESSION"] === selectedFaze
     );
 
     let outputText = `${selectedClass} Weapons (${selectedFaze}):\n`;
