@@ -2,6 +2,12 @@
 let selectedClass = null;
 let selectedFaze = null;
 
+function setOutputText(text) {
+  const output = document.querySelector('textarea.output');
+  if (output) {
+    output.value = text;
+  }
+}
 
 async function updateOutput() {
   if (selectedClass && selectedFaze) {
@@ -16,13 +22,13 @@ async function updateOutput() {
     filteredItems.forEach(weapon => {
       outputText += `${weapon.NAME}\n`;
     });
-    document.querySelector('textarea.output').value = outputText;
+    setOutputText(outputText);
     
     // Make weapon names clickable to save
     const weapons = filteredItems.map(w => w.NAME);
     window.currentWeapons = weapons;
   } else {
-    document.querySelector('textarea.output').value = "";
+    setOutputText("");
     window.currentWeapons = [];
   }
 }
@@ -100,7 +106,7 @@ async function getSavedItems() {
       savedItems.forEach(item => {
         outputText += `${item.id} (${item.class} - ${item.progression})\n`;
       });
-      document.querySelector('textarea.output').value = outputText;
+      setOutputText(outputText);
       
       return savedItems;
 
